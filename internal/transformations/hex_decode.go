@@ -10,7 +10,8 @@ import (
 )
 
 func hexDecode(data string) (string, bool, error) {
-	dst, err := hex.DecodeString(data)
+	// Like ModSecurity, drop a dangling last character instead of failing.
+	dst, err := hex.DecodeString(data[:len(data)-len(data)%2])
 	if err != nil {
 		return "", false, err
 	}

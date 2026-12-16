@@ -25,9 +25,16 @@ func TestHexDecode(t *testing.T) {
 		{
 			name:           "odd length",
 			input:          "48656c6c6f7",
-			expectedOutput: "",
-			expectedValid:  false,
-			expectError:    true,
+			expectedOutput: "Hello",
+			expectedValid:  true,
+			expectError:    false,
+		},
+		{
+			name:           "odd length with trailing space",
+			input:          "48656c6c6f ",
+			expectedOutput: "Hello",
+			expectedValid:  true,
+			expectError:    false,
 		},
 		{
 			name:           "invalid with non hex characters",
@@ -74,9 +81,9 @@ func TestHexDecode(t *testing.T) {
 		{
 			name:           "odd length with invalid character",
 			input:          "48656c6c6fZ",
-			expectedOutput: "",
-			expectedValid:  false,
-			expectError:    true,
+			expectedOutput: "Hello",
+			expectedValid:  true,
+			expectError:    false,
 		},
 	}
 
